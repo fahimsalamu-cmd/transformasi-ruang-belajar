@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep all geometry calculations in a browser-safe pure module and test them with Vitest; no AI or remote computation is needed.
+- Use a root React context for in-memory learning and quiz state, so route navigation preserves work without persistence or accounts.

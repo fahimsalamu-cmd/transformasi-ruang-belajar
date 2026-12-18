@@ -1,23 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ArrowRight, Sparkles, MousePointer2, CheckCircle2, BookOpen, Users } from 'lucide-react';
+import { kinds } from '@/lib/geometry';
+import { Header, Footer, KindIcon, pageHead } from '@/components/learning/shared';
+export const Route=createFileRoute('/')({head:()=>pageHead('Beranda','Belajar transformasi geometri melalui eksplorasi, tantangan, dan kuis untuk kelas IX SMP/MTs.'),component:Home});
+function Home(){return <><Header/><main className="home-main"><section className="home-hero"><div className="hero-copy"><span className="eyebrow"><span/> MATEMATIKA · KELAS IX</span><h1>Transformasi<br/><em>Geometri</em></h1><p className="hero-description">Geser, cerminkan, putar, dan ubah ukuran.<br className="desktop-break"/> Temukan pola baru, satu transformasi setiap langkah.</p><div className="group-name"><Users size={17}/><span>Nama kelompok: <strong>[Nama Kelompok]</strong></span></div><Link to="/belajar" className="button primary hero-cta">Mulai belajar <ArrowRight size={19}/></Link><div className="hero-note"><CheckCircle2 size={15}/> Eksplorasi langsung, belajar sesuai ritmemu</div></div><div className="hero-art"><div className="art-top"><span>GEOMETRI DALAM BUDAYA</span><Sparkles size={16}/></div><img src="/__l5e/assets-v1/315acb28-7ba6-403b-9445-84f56f9cb7b4/batik-geometri.png" alt="Motif batik kawung dengan garis koordinat dan pola geometri" fetchPriority="high"/><div className="art-caption"><span className="art-star">✦</span><span>Dari motif batik, kita belajar perubahan.</span></div></div></section><section className="transform-section"><div className="section-heading"><div><span className="eyebrow">EMPAT CARA, BANYAK KEMUNGKINAN</span><h2>Kenali transformasinya</h2></div><p>Bentuk yang sama, sudut pandang yang berbeda.</p></div><div className="transform-cards">{kinds.map((kind,i)=><article className={`transform-card tone-${i}`} key={kind}><div className="card-top"><span className="transform-icon"><KindIcon kind={kind} size={25}/></span><span className="card-number">0{i+1}</span></div><h3>{kind}</h3><p>{['Menggeser objek tanpa mengubah bentuk dan ukurannya.','Mencerminkan objek terhadap sebuah garis cermin.','Memutar objek terhadap titik pusat dengan sudut tertentu.','Memperbesar atau memperkecil objek dengan faktor skala.'][i]}</p><span className="card-keyword">{['GESER','CERMIN','PUTAR','UBAH UKURAN'][i]}</span></article>)}</div></section><section className="journey"><div className="journey-title"><BookOpen size={23}/><div><h3>Langkah kecil, pemahaman besar.</h3><p>Ikuti alur belajar dari eksplorasi hingga refleksi.</p></div></div><div className="journey-steps"><span><MousePointer2 size={16}/> Eksplorasi</span><ArrowRight size={14}/><span><Sparkles size={16}/> Kuis</span><ArrowRight size={14}/><span><CheckCircle2 size={16}/> Hasil</span></div></section></main><Footer/></>;}
