@@ -59,5 +59,33 @@ export function rule(t: Transform): string {
 }
 export function steps(points: Point[], t: Transform): string[] {
  if(t.kind==='Rotasi'&&t.angle%90!==0) return [];
- return points.map((p,i)=>`${'ABCD'[i]}${coord(p)} → ${'ABCD'[i]}'${coord(transform(p,t))}`);
+ const negative=(n:number)=>`−(${fmt(n)})`;
+ const translation=(n:number)=>`${n<0?'−':'+'} ${fmt(Math.abs(n))}`;
+ const substitution=(p:Point):string=>{
+  const [x,y]=p;
+  switch(t.kind){
+   case 'Translasi': return `(${fmt(x)} ${translation(t.a)}, ${fmt(y)} ${translation(t.b)})`;
+   case 'Refleksi':
+    switch(t.mirror){
+     case 'Sumbu X': return `(${fmt(x)}, ${negative(y)})`;
+     case 'Sumbu Y': return `(${negative(x)}, ${fmt(y)})`;
+     case 'y = x': return `(${fmt(y)}, ${fmt(x)})`;
+     case 'y = -x': return `(${negative(y)}, ${negative(x)})`;
+     case 'x = h': return `(${fmt(2*t.h)} − (${fmt(x)}), ${fmt(y)})`;
+     default: return `(${fmt(x)}, ${fmt(2*t.h)} − (${fmt(y)}))`;
+    }
+   case 'Rotasi': {
+    const angle=((t.angle%360)+360)%360;
+    if(angle===90) return `(${negative(y)}, ${fmt(x)})`;
+    if(angle===180) return `(${negative(x)}, ${negative(y)})`;
+    if(angle===270) return `(${fmt(y)}, ${negative(x)})`;
+    return `(${fmt(x)}, ${fmt(y)})`;
+   }
+   case 'Dilatasi': return `(${fmt(t.scale)} × (${fmt(x)}), ${fmt(t.scale)} × (${fmt(y)}))`;
+  }
+ };
+ const formula=t.kind==='Translasi'
+  ? `(x, y) → (x ${translation(t.a)}, y ${translation(t.b)})`
+  : rule(t);
+ return points.map((p,i)=>`${'ABCD'[i]??'P'}${coord(p)}: ${formula} = ${substitution(p)} = ${coord(transform(p,t))}`);
 }
